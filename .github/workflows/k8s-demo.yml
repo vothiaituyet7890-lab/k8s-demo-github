@@ -1,0 +1,22 @@
+name: K8s Demo Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Show deployment manifest
+        run: cat manifests/deployment.yaml
+
+      - name: Show service manifest
+        run: cat manifests/service.yaml
+
+      - name: Demo success
+        run: echo "✅ Kubernetes demo workflow ran successfully!"
